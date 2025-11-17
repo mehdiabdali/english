@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Work Simulator - German Internship Adventure</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #000000 0%, #dd0000 50%, #ffce00 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            margin: 20px 0;
+            border: 2px solid #ffce00;
+        }
+        
+        header {
+            background: linear-gradient(to right, #000000, #dd0000, #ffce00);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid #ffce00;
+            position: relative;
+        }
+        
+        .german-flag {
+            display: flex;
+            height: 10px;
+            margin: 10px 0;
+        }
+        
+        .black-stripe {
+            background-color: #000000;
+            flex: 1;
+        }
+        
+        .red-stripe {
+            background-color: #dd0000;
+            flex: 1;
+        }
+        
+        .gold-stripe {
+            background-color: #ffce00;
+            flex: 1;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: #ffffff;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            color: #ffce00;
+        }
+        
+        .passage-container {
+            padding: 30px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .story-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #dd0000;
+            color: #ffffff;
+        }
+        
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .choice-btn {
+            background: linear-gradient(to right, #000000, #dd0000);
+            color: white;
+            border: 1px solid #ffce00;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .choice-btn:hover {
+            background: linear-gradient(to right, #dd0000, #ffce00);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.4);
+            color: #000000;
+        }
+        
+        .choice-btn:active {
+            transform: translateY(0);
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background-color: #000000;
+            border-radius: 3px;
+            margin: 10px 0;
+            overflow: hidden;
+            border: 1px solid #ffce00;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #000000, #dd0000, #ffce00);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+            color: #ffce00;
+            margin-top: auto;
+        }
+        
+        .end-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .end-title {
+            font-size: 2rem;
+            color: #ffce00;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .end-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #dd0000;
+            color: #ffffff;
+        }
+        
+        .restart-btn {
+            background: linear-gradient(to right, #000000, #dd0000);
+            color: white;
+            border: 1px solid #ffce00;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .restart-btn:hover {
+            background: linear-gradient(to right, #dd0000, #ffce00);
+            transform: translateY(-2px);
+            color: #000000;
+        }
+        
+        .character {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffce00;
+        }
+        
+        .character-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #000000, #dd0000);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #ffce00;
+            border: 2px solid #ffce00;
+        }
+        
+        .character-info {
+            flex: 1;
+        }
+        
+        .character-name {
+            font-weight: bold;
+            color: #ffce00;
+            margin-bottom: 5px;
+        }
+        
+        .german-eagle {
+            text-align: center;
+            font-size: 3rem;
+            margin: 10px 0;
+            color: #ffce00;
+        }
+        
+        /* QR Code Styles */
+        .qr-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            border: 2px solid #ffce00;
+            max-width: 300px;
+        }
+        
+        .qr-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #ffce00;
+            text-align: center;
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background-color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .qr-instructions {
+            font-size: 0.9rem;
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .passage-container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .story-text {
+                font-size: 1.1rem;
+            }
+            
+            .choice-btn {
+                font-size: 1rem;
+                padding: 12px 15px;
+            }
+            
+            .qr-container {
+                max-width: 250px;
+            }
+            
+            .qr-code {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="qr-container">
+        <div class="qr-title">Scannez pour jouer</div>
+        <div class="qr-code" id="qrcode"></div>
+        <div class="qr-instructions">Utilisez l'appareil photo de votre téléphone pour scanner ce QR code et accéder au simulateur</div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="german-flag">
+                <div class="black-stripe"></div>
+                <div class="red-stripe"></div>
+                <div class="gold-stripe"></div>
+            </div>
+            <h1>Global Work Simulator</h1>
+            <div class="subtitle">German Internship Adventure</div>
+            <div class="german-flag">
+                <div class="black-stripe"></div>
+                <div class="red-stripe"></div>
+                <div class="gold-stripe"></div>
+            </div>
+        </header>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <div class="passage-container" id="passage-container">
+            <!-- Content will be dynamically inserted here -->
+        </div>
+    </div>
+    
+    <footer>
+        <p>An interactive cultural adaptation experience | 🇩🇪 German Edition 🇩🇪</p>
+    </footer>
+
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    
+    <script>
+        // Generate QR Code
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get current page URL
+            const currentUrl = window.location.href;
+            
+            // Generate QR Code
+            QRCode.toCanvas(document.getElementById('qrcode'), currentUrl, {
+                width: 180,
+                margin: 1,
+                color: {
+                    dark: '#000000',
+                    light: '#ffffff'
+                }
+            }, function(error) {
+                if (error) console.error(error);
+            });
+        });
+
+        // Define all story passages
+        const passages = {
+            "Start": {
+                text: "You're an intern who just arrived in Germany. You found an awesome internship as an engineer in charge of making greener processes in a coal factory. The company wants to grow but is limited by their reliance on coal. They've hired you to help develop more sustainable processes.",
+                choices: [
+                    { text: "🇩🇪 Say hello to everyone to introduce yourself", target: "1A" },
+                    { text: "💼 Go see your manager directly and then to your office", target: "1B" }
+                ],
+                progress: 0
+            },
+            "1A": {
+                text: "You go say hello to everyone to introduce yourself. Your German colleagues seem surprised but happy to meet you. One of them, Klaus, invites you to join them for coffee later.",
+                choices: [
+                    { text: "Continue →", target: "2A" }
+                ],
+                progress: 10
+            },
+            "1B": {
+                text: "You go see your manager, Dr. Müller, and then immediately go to your office to start working. You're eager to make a good impression by showing initiative.",
+                choices: [
+                    { text: "Continue →", target: "2B" }
+                ],
+                progress: 10
+            },
+            "2A": {
+                text: "During the coffee break, your colleagues speak German but switch to English when you arrive. They're discussing a technical problem with one of the filtration systems.",
+                choices: [
+                    { text: "🗣️ Try speaking in German to join the conversation", target: "3A" },
+                    { text: "👂 Stay quiet and listen carefully", target: "3B" }
+                ],
+                progress: 20
+            },
+            "2B": {
+                text: "You start working immediately but miss the team meeting where assignments were distributed. Dr. Müller seems slightly annoyed when he has to brief you separately.",
+                choices: [
+                    { text: "🙏 Apologize and promise to attend the next one", target: "3C" },
+                    { text: "💪 Explain you wanted to show initiative by starting early", target: "3D" }
+                ],
+                progress: 20
+            },
+            "3A": {
+                text: "You try speaking in German, stumbling a bit but making the effort. They appreciate your attempt! Dr. Schmidt, a senior engineer, switches to slower German to help you understand.",
+                choices: [
+                    { text: "Continue →", target: "4A" }
+                ],
+                progress: 30
+            },
+            "3B": {
+                text: "You stay quiet and listen carefully. They notice your attentiveness and think you're polite but perhaps a bit shy. Dr. Schmidt summarizes the discussion in English for you.",
+                choices: [
+                    { text: "Continue →", target: "4B" }
+                ],
+                progress: 30
+            },
+            "3C": {
+                text: "You apologize sincerely and promise to attend all future meetings. Dr. Müller appreciates your humility and gives you the meeting notes to review.",
+                choices: [
+                    { text: "Continue →", target: "4C" }
+                ],
+                progress: 30
+            },
+            "3D": {
+                text: "You explain that you wanted to show initiative by starting early. Dr. Müller says: 'Initiative is good, but coordination is better. We work as a team here.'",
+                choices: [
+                    { text: "Continue →", target: "4D" }
+                ],
+                progress: 30
+            },
+            "4A": {
+                text: "Dr. Müller gives you your first important task: preparing a report on current coal consumption and potential green alternatives.",
+                choices: [
+                    { text: "❓ Ask clarifying questions to ensure you understand", target: "5A" },
+                    { text: "⚡ Start right away to show efficiency", target: "5B" }
+                ],
+                progress: 40
+            },
+            "4B": {
+                text: "Your manager gives you a small task to test your abilities: organizing data from last month's energy output.",
+                choices: [
+                    { text: "✅ Do it perfectly, double-checking everything", target: "5C" },
+                    { text: "💡 Suggest a better method for data organization", target: "5D" }
+                ],
+                progress: 40
+            },
+            "4C": {
+                text: "At the next meeting, you notice people always use formal titles like 'Dr. Müller' rather than first names, even with colleagues they've worked with for years.",
+                choices: [
+                    { text: "👔 Start using titles to show respect", target: "5E" },
+                    { text: "🤵 Keep calling him Mr. Müller instead of Dr. Müller", target: "5F" }
+                ],
+                progress: 40
+            },
+            "4D": {
+                text: "You want to rebuild trust after the miscommunication about the meeting.",
+                choices: [
+                    { text: "⏰ Arrive early to the next meeting", target: "5G" },
+                    { text: "📧 Send a detailed email update about your progress", target: "5H" }
+                ],
+                progress: 40
+            },
+            "5A": {
+                text: "You ask thoughtful questions about the report's purpose and audience. Dr. Müller seems impressed with your analytical approach and provides additional context.",
+                choices: [
+                    { text: "Continue →", target: "6A" }
+                ],
+                progress: 50
+            },
+            "5B": {
+                text: "You start working on the report immediately. After two days, you realize you're missing crucial data that would have been available if you'd asked questions first.",
+                choices: [
+                    { text: "Continue →", target: "6B" }
+                ],
+                progress: 50
+            },
+            "5C": {
+                text: "You complete the data organization task perfectly, with no errors. You even format it according to German standards you noticed in other documents.",
+                choices: [
+                    { text: "Continue →", target: "6C" }
+                ],
+                progress: 50
+            },
+            "5D": {
+                text: "You suggest a more efficient data organization method. Dr. Müller appreciates the initiative but explains that your idea needs approval from the data protection officer first.",
+                choices: [
+                    { text: "Continue →", target: "6D" }
+                ],
+                progress: 50
+            },
+            "5E": {
+                text: "You consistently use formal titles. Dr. Müller notices and seems to appreciate the respect you're showing for German workplace culture.",
+                choices: [
+                    { text: "Continue →", target: "6E" }
+                ],
+                progress: 50
+            },
+            "5F": {
+                text: "You continue using 'Mr. Müller' instead of his proper title. He corrects you politely but firmly. You learn that academic titles are important in German professional settings.",
+                choices: [
+                    { text: "Continue →", target: "6F" }
+                ],
+                progress: 50
+            },
+            "5G": {
+                text: "You arrive 10 minutes early to the next meeting, fully prepared with notes and questions. Several senior colleagues nod approvingly.",
+                choices: [
+                    { text: "Continue →", target: "6G" }
+                ],
+                progress: 50
+            },
+            "5H": {
+                text: "You send a detailed email update about your progress, written in clear, formal business German. Dr. Müller praises your thorough communication.",
+                choices: [
+                    { text: "Continue →", target: "6H" }
+                ],
+                progress: 50
+            },
+            "6A": {
+                text: "Your report is perfectly tailored to its audience and purpose. Dr. Müller is impressed with your work.",
+                choices: [
+                    { text: "Continue →", target: "7" }
+                ],
+                progress: 60
+            },
+            "6B": {
+                text: "Your report needs significant revisions due to missing data, but you learn an important lesson about German thoroughness.",
+                choices: [
+                    { text: "Continue →", target: "7" }
+                ],
+                progress: 60
+            },
+            "6C": {
+                text: "Your perfect work on the small task earns you more responsibility. Dr. Müller begins trusting you with more complex assignments.",
+                choices: [
+                    { text: "Continue →", target: "7" }
+                ],
+                progress: 60
+            },
+            "6D": {
+                text: "Your idea goes through the proper channels and is eventually approved with modifications. You learn about German bureaucratic processes.",
+                choices: [
+                    { text: "Continue →", target: "7" }
+                ],
+                progress: 60
+            },
+            "6E": {
+                text: "Your respect for formalities earns you trust. Dr. Müller begins including you in more high-level discussions.",
+                choices: [
+                    { text: "Continue →", target: "7" }
+                ],
+                progress: 60
+            },
+            "6F": {
+                text: "After being corrected, you're more careful with titles. The experience teaches you about hierarchical aspects of German workplace culture.",
+                choices: [
+                    { text: "Continue →", target: "7" }
+                ],
+                progress: 60
+            },
+            "6G": {
+                text: "Your punctuality and preparation are noted and respected. German colleagues begin seeking your input more often.",
+                choices: [
+                    { text: "Continue →", target: "7" }
+                ],
+                progress: 60
+            },
+            "6H": {
+                text: "Your clear communication earns you a new, more challenging project analyzing waste heat recovery systems.",
+                choices: [
+                    { text: "Continue →", target: "7" }
+                ],
+                progress: 60
+            },
+            "7": {
+                text: "Dr. Müller calls you into his office: 'I'd like you to lead a meeting about our recycling process improvements next week. This is an important visibility opportunity.'",
+                choices: [
+                    { text: "📊 Prepare slides and talking points early", target: "8A" },
+                    { text: "🎤 Wait until the meeting and speak extemporaneously", target: "8B" }
+                ],
+                progress: 70
+            },
+            "8A": {
+                text: "You prepare detailed slides with data visualizations and practice your presentation multiple times. You even prepare answers to likely questions.",
+                choices: [
+                    { text: "Continue →", target: "9A" }
+                ],
+                progress: 80
+            },
+            "8B": {
+                text: "You wait until the meeting and try to speak off the cuff. The discussion becomes chaotic as colleagues ask for specific data you don't have readily available.",
+                choices: [
+                    { text: "Continue →", target: "9B" }
+                ],
+                progress: 80
+            },
+            "9A": {
+                text: "Your well-prepared presentation goes smoothly. Colleagues appreciate your thorough approach and data-backed recommendations.",
+                choices: [
+                    { text: "Continue →", target: "10_success" }
+                ],
+                progress: 90
+            },
+            "9B": {
+                text: "The meeting doesn't go as planned. Dr. Müller has to step in to provide missing information. You realize you should have prepared more thoroughly.",
+                choices: [
+                    { text: "Continue →", target: "10_learning" }
+                ],
+                progress: 90
+            },
+            "10_success": {
+                text: "You've done great work adapting to the German work culture! Dr. Müller offers to extend your internship and involve you in new sustainability projects.",
+                choices: [
+                    { text: "✅ Accept immediately", target: "11A" },
+                    { text: "❓ Ask for details about the new projects", target: "11B" }
+                ],
+                progress: 95
+            },
+            "10_learning": {
+                text: "You've learned from your early mistakes. Dr. Müller says: 'You're improving steadily. Let's give you a new challenge to continue your growth.'",
+                choices: [
+                    { text: "👨‍🔬 Ask to observe a senior engineer", target: "11C" },
+                    { text: "💼 Request your own small project", target: "11D" }
+                ],
+                progress: 95
+            },
+            "11A": {
+                text: "You accept the extended internship immediately. Dr. Müller assigns you to lead the company's booth at an upcoming sustainability fair.",
+                choices: [
+                    { text: "🎨 Take full creative control of the booth design", target: "12A" },
+                    { text: "🤝 Ask your team for shared ideas and input", target: "12B" }
+                ],
+                progress: 100
+            },
+            "11B": {
+                text: "You ask for details about the new projects. Dr. Müller explains: 'It's about representing our company to universities and research institutions.'",
+                choices: [
+                    { text: "✅ Accept after fully understanding expectations", target: "12C" },
+                    { text: "💡 Propose adding a live demonstration", target: "12D" }
+                ],
+                progress: 100
+            },
+            "11C": {
+                text: "You ask to shadow Herr Schmidt, a strict but brilliant senior engineer known for his meticulous approach.",
+                choices: [
+                    { text: "📋 Follow his method exactly without questioning", target: "12E" },
+                    { text: "⚡ Suggest a faster way when you see an opportunity", target: "12F" }
+                ],
+                progress: 100
+            },
+            "11D": {
+                text: "You're given responsibility for a small waste-reduction experiment with a limited budget and timeline.",
+                choices: [
+                    { text: "📝 Plan every step carefully before starting", target: "12G" },
+                    { text: "🔬 Start testing immediately and adjust as you go", target: "12H" }
+                ],
+                progress: 100
+            }
+        };
+
+        // Endings
+        const endings = {
+            "12A": {
+                title: "🎨 Creative Director",
+                text: "Your creative booth design at the sustainability fair impressed visitors and management alike. You received a job offer to lead the company's visual communication team, combining German precision with international creativity."
+            },
+            "12B": {
+                title: "🤝 Team Coordinator",
+                text: "Your collaborative approach to the booth design demonstrated excellent team management skills. You were offered a permanent position as project coordinator for the company's green initiatives."
+            },
+            "12C": {
+                title: "🎓 University Relations Specialist",
+                text: "Your thorough preparation for the university outreach led to several new research partnerships. You now coordinate all academic collaborations for the company's sustainability division."
+            },
+            "12D": {
+                title: "🔬 Innovation Demonstrator",
+                text: "Your live demonstration idea was so successful it became a regular feature at company events. You're now the lead demonstrator for new green technologies."
+            },
+            "12E": {
+                title: "📋 Precision Engineer",
+                text: "Your meticulous attention to Herr Schmidt's methods impressed the senior engineers. You were offered a position in the quality control department, ensuring all projects meet German engineering standards."
+            },
+            "12F": {
+                title: "⚡ Process Optimizer",
+                text: "While your suggestions initially met resistance, some were eventually implemented with success. You now work in the process optimization team, carefully balancing innovation with established procedures."
+            },
+            "12G": {
+                title: "📝 Research Planner",
+                text: "Your carefully planned experiment produced such reliable results that the methodology is now used company-wide. You lead the research planning department."
+            },
+            "12H": {
+                title: "🔭 Experimental Engineer",
+                text: "Your agile approach to testing identified several promising directions quickly. You now work in the rapid prototyping division, where speed and adaptability are valued."
+            }
+        };
+
+        // Initialize the game
+        let currentPassage = "Start";
+        
+        function renderPassage(passageId) {
+            const container = document.getElementById('passage-container');
+            const passage = passages[passageId];
+            
+            if (!passage) {
+                // Check if this is an ending
+                const ending = endings[passageId];
+                if (ending) {
+                    container.innerHTML = `
+                        <div class="end-screen">
+                            <div class="german-eagle">🦅</div>
+                            <h2 class="end-title">${ending.title}</h2>
+                            <div class="end-text">${ending.text}</div>
+                            <div class="german-flag">
+                                <div class="black-stripe"></div>
+                                <div class="red-stripe"></div>
+                                <div class="gold-stripe"></div>
+                            </div>
+                            <button class="restart-btn" onclick="restartGame()">Play Again 🇩🇪</button>
+                        </div>
+                    `;
+                    updateProgress(100);
+                    return;
+                } else {
+                    container.innerHTML = `<p>Error: Passage not found.</p>`;
+                    return;
+                }
+            }
+            
+            // Update progress bar
+            updateProgress(passage.progress);
+            
+            let choicesHTML = '';
+            if (passage.choices && passage.choices.length > 0) {
+                choicesHTML = '<div class="choices">';
+                passage.choices.forEach(choice => {
+                    choicesHTML += `<button class="choice-btn" onclick="renderPassage('${choice.target}')">${choice.text}</button>`;
+                });
+                choicesHTML += '</div>';
+            }
+            
+            container.innerHTML = `
+                <div class="story-text">${passage.text}</div>
+                ${choicesHTML}
+            `;
+            
+            currentPassage = passageId;
+        }
+        
+        function updateProgress(percentage) {
+            document.getElementById('progress').style.width = `${percentage}%`;
+        }
+        
+        function restartGame() {
+            currentPassage = "Start";
+            renderPassage("Start");
+        }
+        
+        // Start the game
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPassage("Start");
+        });
+    </script>
+</body>
+</html>
